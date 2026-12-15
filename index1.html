@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraftCorner | Handmade Marketplace</title>
+<style>
+:root{--purple:#8961b2;--deep:#68438e;--pale:#f3eafa;--white:#fff;--ink:#30243b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fcfaff;color:var(--ink);line-height:1.6}
+header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #39204a18;padding:14px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:800;color:var(--deep);text-decoration:none}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#49365c;text-decoration:none;font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:9px;background:var(--purple);color:white;padding:10px 15px;cursor:pointer;font-weight:600}
+button:hover,.btn:hover{background:var(--deep)}
+button.secondary{background:#eee5f6;color:var(--deep)}
+section{padding:55px 7%;scroll-margin-top:90px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;background:linear-gradient(120deg,#f3eafa,#fff)}
+.eyebrow{color:var(--deep);font-weight:700;letter-spacing:2px}
+h1{font-size:clamp(34px,5vw,55px);line-height:1.12;margin:12px 0}
+h2{font-size:30px;margin:0 0 8px;color:#49365c}
+.muted{color:#766b80}
+.hero img{width:100%;height:360px;object-fit:cover;border-radius:22px}
+.section-head{text-align:center;margin-bottom:28px}
+.categories,.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.categories button{background:#eee5f6;color:var(--deep)}
+.categories button.active{background:var(--deep);color:white}
+.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px}
+input,select,textarea{padding:12px;border:1px solid #d9cce5;border-radius:9px;font:inherit;background:white;max-width:100%}
+.tools input{width:min(360px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px #39204a12}
+.card img{width:100%;height:190px;object-fit:cover;background:#eee}
+.card-content{padding:16px}
+.card h3{margin:4px 0;color:#49365c}
+.price{font-weight:800;color:var(--deep);font-size:19px}
+.card-buttons{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.card-buttons button{flex:1}
+.info{background:#f5eefb}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:25px}
+.info-box{background:white;padding:22px;border-radius:14px}
+form{display:flex;gap:10px;flex-wrap:wrap;max-width:850px;margin:20px auto}
+form input,form textarea,form select{flex:1;min-width:180px}
+form textarea{min-height:85px}
+.center{text-align:center}
+.panel{background:white;border-radius:16px;padding:22px;max-width:850px;margin:20px auto;box-shadow:0 4px 18px #39204a12}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
+footer{background:#49365c;color:white;text-align:center;padding:30px}
+.modal{display:none;position:fixed;inset:0;background:#1d1428a8;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-box{background:white;padding:25px;border-radius:16px;width:min(480px,100%);max-height:90vh;overflow:auto;position:relative}
+.close{position:absolute;right:14px;top:12px;background:#eee;color:#333;padding:5px 10px}
+.modal-box form{display:flex;flex-direction:column}
+.notice{padding:12px;background:#f1e8fa;border-radius:10px;margin-top:12px}
+@media(max-width:700px){header{justify-content:center}.hero{grid-template-columns:1fr}.hero img{height:240px}section{padding:40px 5%}nav{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#home">CraftCorner ♡</a>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#explore">Explore</a><a href="#artists">Artists</a><a href="#contact">Contact</a></nav>
+<div class="actions"><button class="secondary" onclick="showWishlist()">♡ Wishlist (<span id="wishCount">0</span>)</button><button onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button><button class="secondary" id="accountBtn" onclick="openLogin()">Login</button></div>
+</header>
+
+<section class="hero" id="home">
+<div><div class="eyebrow">HANDMADE WITH LOVE ♡</div><h1>Discover the Beauty of Handmade</h1><p class="muted">Unique creations, beautiful gifts and handmade treasures made with love by talented artists.</p><a class="btn" href="#explore">Explore Products →</a></div>
+<img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1000&q=85" alt="Handmade home decor">
+</section>
+
+<section id="explore">
+<div class="section-head"><h2>Explore Handmade Products</h2><p class="muted">Every product tells a beautiful story.</p></div>
+<div class="categories">
+<button class="active" onclick="setCategory('All',this)">View All</button>
+<button onclick="setCategory('Jewellery',this)">Jewellery</button>
+<button onclick="setCategory('Candles',this)">Candles</button>
+<button onclick="setCategory('Pottery',this)">Pottery</button>
+<button onclick="setCategory('Crochet',this)">Crochet</button>
+<button onclick="setCategory('Gifts',this)">Gifts</button>
+</div>
+<div class="tools"><input id="searchBox" placeholder="Search handmade products..." oninput="renderProducts()"><select id="sortBox" onchange="renderProducts()"><option value="default">Sort Products</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
+<div class="grid" id="productGrid"></div>
+</section>
+
+<section class="info" id="about">
+<div class="section-head"><div class="eyebrow">OUR STORY</div><h2>Creativity Made with Love</h2><p>CraftCorner is an online handmade marketplace that connects talented local artists with customers. We support small businesses and promote handmade products.</p></div>
+<div class="info-grid">
+<div class="info-box"><h3>♡ Unique Products</h3><p>Discover special handmade creations.</p></div>
+<div class="info-box"><h3>♡ Support Artists</h3><p>Help local creators grow their businesses.</p></div>
+<div class="info-box"><h3>♡ Custom Gifts</h3><p>Request products made to your liking.</p></div>
+<div class="info-box"><h3>♡ Easy Shopping</h3><p>Add products to your cart and try the demo checkout.</p></div>
+</div>
+</section>
+
+<section id="artists">
+<div class="section-head"><h2>Meet Our Artists</h2><p class="muted">Meet the creative minds behind our products.</p></div>
+<div class="info-grid">
+<div class="info-box"><h3>Creative Artists</h3><p>Making unique art and home decorations.</p></div>
+<div class="info-box"><h3>Jewellery Makers</h3><p>Designing beautiful handmade accessories.</p></div>
+<div class="info-box"><h3>Craft Creators</h3><p>Creating lovely crochet and fabric products.</p></div>
+</div>
+</section>
+
+<section class="info" id="custom">
+<div class="section-head"><h2>Request a Custom Order</h2><p>Have a special idea? Tell us what you want!</p></div>
+<form id="customForm"><input id="customName" placeholder="Your name" required><input id="customProduct" placeholder="What would you like?" required><textarea id="customDetails" placeholder="Describe your design or requirements" required></textarea><button>Submit Custom Request</button></form>
+<p id="customMessage" class="center"></p>
+</section>
+
+<section id="reviews">
+<div class="section-head"><h2>Customer Reviews</h2><p class="muted">Share your handmade shopping experience.</p></div>
+<div class="panel"><form id="reviewForm"><input id="reviewName" placeholder="Your name" required><select id="reviewRating"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Very good</option><option value="3">★★★ - Good</option></select><textarea id="reviewText" placeholder="Write your review..." required></textarea><button>Submit Review</button></form><div id="reviewList"></div></div>
+</section>
+
+<section id="contact" class="center info"><h2>Contact CraftCorner</h2><p>Email: hello@craftcorner.example</p><p>Location: India</p><p>We love connecting with creative people!</p></section>
+<footer><h2 style="color:white">CraftCorner ♡</h2><p>Made with love. Created with creativity.</p><p>© 2026 CraftCorner. All Rights Reserved.</p></footer>
+
+<div class="modal" id="cartModal"><div class="modal-box"><button class="close" onclick="closeModal('cartModal')">×</button><h2>Your Shopping Cart 🛒</h2><div id="cartItems"></div><h3 id="cartTotal">Total: ₹0</h3><button onclick="checkout()">Proceed to Payment</button></div></div>
+<div class="modal" id="wishModal"><div class="modal-box"><button class="close" onclick="closeModal('wishModal')">×</button><h2>My Wishlist ♡</h2><div id="wishItems"></div></div></div>
+<div class="modal" id="loginModal"><div class="modal-box"><button class="close" onclick="closeModal('loginModal')">×</button><h2 id="loginTitle">Welcome Back!</h2><p>Login to your CraftCorner demo account.</p><form id="loginForm"><input id="userName" placeholder="Your name (for registration)" style="display:none"><input id="userEmail" type="email" placeholder="Email address" required><input id="userPassword" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required><button id="loginSubmit">Login</button></form><p id="loginToggle" class="center">New user? <a href="#" onclick="toggleRegister(event)">Create account</a></p><p class="muted">Demo only: account details stay in this browser.</p></div></div>
+<div class="modal" id="payModal"><div class="modal-box"><button class="close" onclick="closeModal('payModal')">×</button><h2>Checkout & Payment</h2><p id="paymentTotal"></p><form id="payForm"><input id="buyerName" placeholder="Full name" required><input id="buyerPhone" placeholder="Mobile number" required><textarea id="buyerAddress" placeholder="Delivery address" required></textarea><label>Payment method</label><select id="paymentMethod"><option>Cash on Delivery</option><option>UPI (Demo)</option><option>Card (Demo)</option></select><p class="muted">This is a college prototype. No real payment will be processed.</p><button>Place Demo Order</button></form></div></div>
+<div class="modal" id="successModal"><div class="modal-box center"><h2>Order Placed Successfully! 🎉</h2><p>Your demo order has been saved in this browser.</p><button onclick="closeModal('successModal');closeModal('cartModal')">Continue Shopping</button></div></div>
+
+<scrip>
+const products=[
+{id:1,name:"Handmade Pearl Earrings",category:"Jewellery",price:299,description:"Elegant handmade earrings.",image:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"},
+{id:2,name:"Scented Lavender Candle",category:"Candles",price:249,description:"Relaxing handmade candle.",image:"https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80"},
+{id:3,name:"Handmade Ceramic Mug",category:"Pottery",price:399,description:"Creative ceramic mug.",image:"https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=700&q=80"},
+{id:4,name:"Crochet Teddy Bear",category:"Crochet",price:499,description:"Cute handmade crochet toy.",image:"https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=80"},
+{id:5,name:"Handmade Gift Box",category:"Gifts",price:599,description:"A thoughtful gift collection.",image:"https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=700&q=80"},
+{id:6,name:"Decorative Candle Set",category:"Candles",price:449,description:"Beautiful candles for your home.",image:"https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80"}
+];
+let category="All",cart=JSON.parse(localStorage.getItem("ccCart")||"[]"),wishlist=JSON.parse(localStorage.getItem("ccWish")||"[]"),currentUser=JSON.parse(localStorage.getItem("ccUser")||"null"),registerMode=false;
+function save(){localStorage.setItem("ccCart",JSON.stringify(cart));localStorage.setItem("ccWish",JSON.stringify(wishlist));updateCounts()}
+function updateCounts(){document.getElementById("cartCount").textContent=cart.reduce((s,p)=>s+p.qty,0);document.getElementById("wishCount").textContent=wishlist.length;document.getElementById("accountBtn").textContent=currentUser?"Logout":"Login"}
+function renderProducts(){let q=document.getElementById("searchBox").value.toLowerCase(),sort=document.getElementById("sortBox").value;let list=products.filter(p=>(category==="All"||p.category===category)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("productGrid").innerHTML=list.length?list.map(p=><article class="card"><img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/600x400/eee5f6/68438e?text=Handmade+Product'"><div class="card-content"><small>${p.category}</small><h3>${p.name}</h3><p class="muted">${p.description}</p><div class="price">₹${p.price}</div><div class="card-buttons"><button onclick="addCart(${p.id})">Add to Cart</button><button class="secondary" onclick="addWish(${p.id})">♡ Save</button></div></div></article>).join(""):'<p class="center">No products found. Try another search.</p>'}
+function setCategory(c,b){category=c;document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts()}
+function addCart(id){let p=products.find(x=>x.id===id),item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});save();alert(p.name+" added to cart!")}
+function addWish(id){if(!wishlist.includes(id)){wishlist.push(id);save();alert("Added to your wishlist!")}else alert("Already in your wishlist.")}
+function showCart(){let box=document.getElementById("cartItems");box.innerHTML=cart.length?cart.map(p=><div class="cart-row"><span>${p.name} × ${p.qty}</span><strong>₹${p.price*p.qty}</strong><span><button class="secondary" onclick="changeQty(${p.id},-1)">−</button> <button class="secondary" onclick="changeQty(${p.id},1)">+</button> <button onclick="removeCart(${p.id})">Remove</button></span></div>).join(""):'<p>Your cart is empty!</p>';document.getElementById("cartTotal").textContent="Total: ₹"+total();openModal("cartModal")}
+function total(){return cart.reduce((s,p)=>s+p.price*p.qty,0)}
+function changeQty(id,n){let p=cart.find(x=>x.id===id);if(p){p.qty+=n;if(p.qty<=0)cart=cart.filter(x=>x.id!==id);save();showCart()}}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save();showCart()}
+function showWishlist(){let box=document.getElementById("wishItems");box.innerHTML=wishlist.length?wishlist.map(id=>{let p=products.find(x=>x.id===id);return <div class="cart-row"><span>${p.name} — ₹${p.price}</span><button onclick="addCart(${p.id})">Add to Cart</button><button class="secondary" onclick="removeWish(${p.id})">Remove</button></div>}).join(""):'<p>Your wishlist is empty.</p>';openModal("wishModal")}
+function removeWish(id){wishlist=wishlist.filter(x=>x!==id);save();showWishlist()}
+function openModal(id){document.getElementById(id).classList.add("show")}function closeModal(id){document.getElementById(id).classList.remove("show")}
+function openLogin(){if(currentUser){if(confirm("Log out of CraftCorner?")){currentUser=null;localStorage.removeItem("ccUser");updateCounts()}}else{registerMode=false;updateLoginForm();openModal("loginModal")}}
+function toggleRegister(e){e.preventDefault();registerMode=!registerMode;updateLoginForm()}
+function updateLoginForm(){document.getElementById("loginTitle").textContent=registerMode?"Create Your Account":"Welcome Back!";document.getElementById("userName").style.display=registerMode?"block":"none";document.getElementById("userName").required=registerMode;document.getElementById("loginSubmit").textContent=registerMode?"Register":"Login";document.getElementById("loginToggle").innerHTML=registerMode?'Already registered? <a href="#" onclick="toggleRegister(event)">Login</a>':'New user? <a href="#" onclick="toggleRegister(event)">Create account</a>'}
+document.getElementById("loginForm").addEventListener("submit",e=>{e.preventDefault();let email=document.getElementById("userEmail").value.trim().toLowerCase(),password=document.getElementById("userPassword").value,name=document.getElementById("userName").value.trim();let users=JSON.parse(localStorage.getItem("ccUsers")||"[]");if(registerMode){if(users.some(u=>u.email===email)){alert("Email already registered. Please login.");return}users.push({email,password,name});localStorage.setItem("ccUsers",JSON.stringify(users));currentUser={email,name};localStorage.setItem("ccUser",JSON.stringify(currentUser));alert("Registration successful!")}else{let user=users.find(u=>u.email===email&&u.password===password);if(!user){alert("Incorrect email or password. Register first if you are new.");return}currentUser={email:user.email,name:user.name};localStorage.setItem("ccUser",JSON.stringify(currentUser));alert("Welcome back, "+user.name+"!")}updateCounts();closeModal("loginModal")});
+function checkout(){if(!currentUser){alert("Please login before placing an order.");closeModal("cartModal");openLogin();return}if(!cart.length){alert("Your cart is empty!");return}document.getElementById("paymentTotal").textContent="Order Total: ₹"+total();document.getElementById("buyerName").value=currentUser.name||"";closeModal("cartModal");openModal("payModal")}
+document.getElementById("payForm").addEventListener("submit",e=>{e.preventDefault();let order={customer:document.getElementById("buyerName").value,phone:document.getElementById("buyerPhone").value,address:document.getElementById("buyerAddress").value,payment:document.getElementById("paymentMethod").value,total:total(),items:cart,date:new Date().toLocaleString()};let orders=JSON.parse(localStorage.getItem("ccOrders")||"[]");orders.push(order);localStorage.setItem("ccOrders",JSON.stringify(orders));cart=[];save();closeModal("payModal");openModal("successModal")});
+document.getElementById("customForm").addEventListener("submit",e=>{e.preventDefault();let requests=JSON.parse(localStorage.getItem("ccRequests")||"[]");requests.push({name:customName.value,product:customProduct.value,details:customDetails.value});localStorage.setItem("ccRequests",JSON.stringify(requests));document.getElementById("customMessage").textContent="Your custom request has been saved successfully!";e.target.reset()});
+function renderReviews(){let reviews=JSON.parse(localStorage.getItem("ccReviews")||"[]");document.getElementById("reviewList").innerHTML=reviews.map(r=><div class="notice"><strong>${r.name}</strong> — ${"★".repeat(r.rating)}<p>${r.text}</p></div>).join("")}
+document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();let reviews=JSON.parse(localStorage.getItem("ccReviews")||"[]");reviews.push({name:reviewName.value,rating:Number(reviewRating.value),text:reviewText.value});localStorage.setItem("ccReviews",JSON.stringify(reviews));e.target.reset();renderReviews();alert("Thank you for your review!")});
+renderProducts();renderReviews();updateCounts();
+</scrip>
+</body>
+</html>
